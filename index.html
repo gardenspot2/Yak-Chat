@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yak | Google Chat Portal</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+    .animate-pulse-slow {
+      animation: pulseSlow 8s ease-in-out infinite;
+    }
+
+    /* Base Styling */
+    body {
+      background-color: #050505;
+      color: white;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Page Transitions */
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    /* Nav Link Active State */
+    .nav-link.active {
+      color: #34d399; /* emerald-400 */
+    }
+    .nav-link.active .active-indicator {
+      display: block;
+    }
+    .nav-link:not(.active) .active-indicator {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-emerald-500/30 flex flex-col">
+
+  <!-- Base Grid Background -->
+  <div class="fixed inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none z-0"></div>
+  
+  <!-- Decorative Glowing Blobs -->
+  <div class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-emerald-600/10 blur-[150px] pointer-events-none animate-pulse-slow z-0"></div>
+  <div class="fixed bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-teal-600/10 blur-[150px] pointer-events-none animate-pulse-slow z-0" style="animation-delay: 2s;"></div>
+
+  <!-- Sticky Navigation -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-6">
+    <nav class="flex items-center justify-between px-6 max-w-7xl mx-auto w-full">
+      <div class="flex items-center gap-3 cursor-pointer group" onclick="navigate('home')">
+        <div class="bg-gradient-to-tr from-emerald-400 to-teal-400 p-2.5 rounded-xl group-hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_-5px_rgba(52,211,153,0.4)]">
+          <i data-lucide="message-square" class="w-6 h-6 text-slate-950" stroke-width="2.5"></i>
+        </div>
+        <span class="text-2xl font-extrabold tracking-tight">Yak</span>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold bg-white/[0.03] px-6 py-2 rounded-full border border-white/5 backdrop-blur-sm">
+        <button onclick="navigate('features')" class="nav-link relative transition-colors py-2 text-slate-400 hover:text-white" data-target="features">
+          Features
+          <span class="active-indicator absolute bottom-0 left-0 w-full h-0.5 bg-emerald-400 rounded-t-full shadow-[0_-2px_10px_rgba(52,211,153,0.5)]"></span>
+        </button>
+        <button onclick="navigate('security')" class="nav-link relative transition-colors py-2 text-slate-400 hover:text-white" data-target="security">
+          Security
+          <span class="active-indicator absolute bottom-0 left-0 w-full h-0.5 bg-emerald-400 rounded-t-full shadow-[0_-2px_10px_rgba(52,211,153,0.5)]"></span>
+        </button>
+        <button onclick="navigate('pricing')" class="nav-link relative transition-colors py-2 text-slate-400 hover:text-white" data-target="pricing">
+          Pricing
+          <span class="active-indicator absolute bottom-0 left-0 w-full h-0.5 bg-emerald-400 rounded-t-full shadow-[0_-2px_10px_rgba(52,211,153,0.5)]"></span>
+        </button>
+        <button onclick="navigate('faq')" class="nav-link relative transition-colors py-2 text-slate-400 hover:text-white" data-target="faq">
+          FAQ
+          <span class="active-indicator absolute bottom-0 left-0 w-full h-0.5 bg-emerald-400 rounded-t-full shadow-[0_-2px_10px_rgba(52,211,153,0.5)]"></span>
+        </button>
+        <button onclick="navigate('launch')" class="nav-link relative transition-colors py-2 text-slate-400 hover:text-white" data-target="launch">
+          Launch
+          <span class="active-indicator absolute bottom-0 left-0 w-full h-0.5 bg-emerald-400 rounded-t-full shadow-[0_-2px_10px_rgba(52,211,153,0.5)]"></span>
+        </button>
+      </div>
+
+      <a href="https://chat.google.com/app/home" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-slate-950 bg-white hover:bg-slate-200 px-6 py-2.5 rounded-full transition-all duration-300 hover:scale-105">
+        Sign In
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <div class="flex-grow pt-16 z-10">
+    
+    <!-- HOME PAGE -->
+    <div id="home" class="page-section active animate-fade-in pb-20">
+      <main class="relative z-10 flex flex-col items-center justify-center px-4 pt-32 pb-24 text-center max-w-5xl mx-auto">
+        <div class="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-semibold mb-8 hover:bg-emerald-500/20 transition-colors cursor-default backdrop-blur-md">
+          <i data-lucide="sparkles" class="w-4 h-4 group-hover:animate-pulse"></i>
+          <span>Powered by Google Workspace</span>
+        </div>
+        
+        <h1 class="text-6xl md:text-8xl font-extrabold tracking-tighter mb-8 leading-[1.1]">
+          <span class="text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60">Stop talking.</span><br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 drop-shadow-[0_0_30px_rgba(52,211,153,0.3)]">Start Yakking.</span>
+        </h1>
+        
+        <p class="text-lg md:text-xl text-slate-400 max-w-2xl mb-12 leading-relaxed font-medium">
+          Your streamlined portal to Google Chat. Experience seamless collaboration, deep Workspace integration, and enterprise-grade security.
+        </p>
+
+        <div class="relative group">
+          <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full blur opacity-25 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
+          <a href="https://chat.google.com/app/home" target="_blank" rel="noopener noreferrer" class="relative inline-flex items-center gap-3 px-8 py-4 bg-white text-slate-950 rounded-full font-bold text-lg overflow-hidden transition-transform duration-300 hover:scale-[1.02] active:scale-95">
+            <span class="relative z-10">Launch in Google Chat</span>
+            <i data-lucide="arrow-right" class="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </main>
+
+      <!-- Social Proof / Trusted By -->
+      <section class="py-10 border-y border-white/5 bg-white/[0.01] relative z-10">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+          <p class="text-sm font-semibold text-slate-500 uppercase tracking-widest mb-8">Trusted by innovative teams worldwide</p>
+          <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-40 grayscale">
+            <div class="flex items-center gap-2 font-bold text-xl"><i data-lucide="box" class="w-6 h-6"></i> ACME Corp</div>
+            <div class="flex items-center gap-2 font-bold text-xl"><i data-lucide="globe" class="w-6 h-6"></i> GlobalNet</div>
+            <div class="flex items-center gap-2 font-bold text-xl"><i data-lucide="code" class="w-6 h-6"></i> DevStudio</div>
+            <div class="flex items-center gap-2 font-bold text-xl"><i data-lucide="zap" class="w-6 h-6"></i> ZapTech</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Highlights -->
+      <section class="relative z-10 max-w-7xl mx-auto px-6 py-24">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="group relative p-8 rounded-[2rem] bg-white/[0.02] border border-white/[0.05] hover:border-white/10 hover:bg-white/[0.04] transition-all duration-500 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 blur-[50px] rounded-full group-hover:bg-emerald-500/20 transition-colors"></div>
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+              <i data-lucide="layout-template" class="w-7 h-7 text-emerald-400"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 text-white">Workspace Ready</h3>
+            <p class="text-slate-400 leading-relaxed font-medium">Seamlessly collaborate on Docs, Sheets, and Slides directly within your chat spaces.</p>
+          </div>
+          
+          <div class="group relative p-8 rounded-[2rem] bg-white/[0.02] border border-white/[0.05] hover:border-white/10 hover:bg-white/[0.04] transition-all duration-500 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 blur-[50px] rounded-full group-hover:bg-teal-500/20 transition-colors"></div>
+            <div class="w-14 h-14 rounded-2xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+              <i data-lucide="shield" class="w-7 h-7 text-teal-400"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 text-white">Google-Grade Security</h3>
+            <p class="text-slate-400 leading-relaxed font-medium">Protected by the same infrastructure that secures Gmail, with data encrypted in transit.</p>
+          </div>
+
+          <div class="group relative p-8 rounded-[2rem] bg-white/[0.02] border border-white/[0.05] hover:border-white/10 hover:bg-white/[0.04] transition-all duration-500 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 blur-[50px] rounded-full group-hover:bg-cyan-500/20 transition-colors"></div>
+            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+              <i data-lucide="users" class="w-7 h-7 text-cyan-400"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 text-white">Massive Scale</h3>
+            <p class="text-slate-400 leading-relaxed font-medium">Create Spaces for teams of up to 500,000 members with threaded conversations.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Integrations Teaser -->
+      <section class="relative z-10 max-w-7xl mx-auto px-6 py-12 text-center">
+        <div class="p-12 rounded-[3rem] bg-gradient-to-b from-white/[0.04] to-transparent border border-white/5 relative overflow-hidden">
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-900/20 via-transparent to-transparent pointer-events-none"></div>
+          <h2 class="text-4xl md:text-5xl font-bold mb-6 relative z-10">Connects with everything.</h2>
+          <p class="text-slate-400 text-lg mb-10 max-w-2xl mx-auto relative z-10">Yak hooks directly into Google Chat's extensive app ecosystem. Get notifications from GitHub, Jira, Salesforce, and Trello right where you work.</p>
+          <div class="flex justify-center gap-4 relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-[#0a0a0a] border border-white/10 flex items-center justify-center shadow-lg hover:scale-110 transition-transform hover:border-emerald-500/50"><i data-lucide="git-branch" class="w-6 h-6 text-slate-300"></i></div>
+            <div class="w-14 h-14 rounded-2xl bg-[#0a0a0a] border border-white/10 flex items-center justify-center shadow-lg hover:scale-110 transition-transform hover:border-emerald-500/50"><i data-lucide="git-pull-request" class="w-6 h-6 text-slate-300"></i></div>
+            <div class="w-14 h-14 rounded-2xl bg-[#0a0a0a] border border-white/10 flex items-center justify-center shadow-lg hover:scale-110 transition-transform hover:border-emerald-500/50"><i data-lucide="code" class="w-6 h-6 text-slate-300"></i></div>
+            <div class="w-14 h-14 rounded-2xl bg-[#0a0a0a] border border-white/10 flex items-center justify-center shadow-lg hover:scale-110 transition-transform hover:border-emerald-500/50"><i data-lucide="box" class="w-6 h-6 text-slate-300"></i></div>
+            <div class="w-14 h-14 rounded-2xl bg-[#0a0a0a] border border-white/10 flex items-center justify-center shadow-lg hover:scale-110 transition-transform hover:border-emerald-500/50"><i data-lucide="zap" class="w-6 h-6 text-slate-300"></i></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FEATURES PAGE -->
+    <div id="features" class="page-section animate-fade-in">
+      <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-24">
+        <div class="text-center max-w-3xl mx-auto mb-20">
+          <h2 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/70">
+            Built on Google's Ecosystem
+          </h2>
+          <p class="text-slate-400 text-xl font-medium">Yak leverages the full power of Google Chat to keep your team connected, productive, and secure.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Feature Items -->
+          <div class="group p-8 rounded-[2rem] bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.05] hover:border-emerald-500/30 transition-all duration-500">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="users" class="w-6 h-6 text-emerald-400"></i></div>
+            <h3 class="text-2xl font-bold mb-3">Spaces & Threads</h3>
+            <p class="text-slate-400 font-medium leading-relaxed">Organize projects with dedicated spaces for up to 500,000 members and keep topics focused with inline threading.</p>
+          </div>
+          <div class="group p-8 rounded-[2rem] bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.05] hover:border-emerald-500/30 transition-all duration-500">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="monitor" class="w-6 h-6 text-emerald-400"></i></div>
+            <h3 class="text-2xl font-bold mb-3">Smart Canvas</h3>
+            <p class="text-slate-400 font-medium leading-relaxed">Type '@' to easily insert Google Docs, Sheets, and Slides or mention team members directly in your messages.</p>
+          </div>
+          <div class="group p-8 rounded-[2rem] bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.05] hover:border-emerald-500/30 transition-all duration-500">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="sparkles" class="w-6 h-6 text-emerald-400"></i></div>
+            <h3 class="text-2xl font-bold mb-3">Google Search Power</h3>
+            <p class="text-slate-400 font-medium leading-relaxed">Find any message, file, or link instantly using Google's industry-leading search technology.</p>
+          </div>
+          <div class="group p-8 rounded-[2rem] bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.05] hover:border-emerald-500/30 transition-all duration-500">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="hard-drive" class="w-6 h-6 text-emerald-400"></i></div>
+            <h3 class="text-2xl font-bold mb-3">Drive Integration</h3>
+            <p class="text-slate-400 font-medium leading-relaxed">Share files directly from Google Drive. Permissions are updated automatically for everyone in the Space.</p>
+          </div>
+          <div class="group p-8 rounded-[2rem] bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.05] hover:border-emerald-500/30 transition-all duration-500">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="zap" class="w-6 h-6 text-emerald-400"></i></div>
+            <h3 class="text-2xl font-bold mb-3">1-Click Meet</h3>
+            <p class="text-slate-400 font-medium leading-relaxed">Escalate any chat to a Google Meet video call instantly with a single click.</p>
+          </div>
+          <div class="group p-8 rounded-[2rem] bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.05] hover:border-emerald-500/30 transition-all duration-500">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><i data-lucide="smartphone" class="w-6 h-6 text-emerald-400"></i></div>
+            <h3 class="text-2xl font-bold mb-3">Cross-Platform</h3>
+            <p class="text-slate-400 font-medium leading-relaxed">Stay synced across web, iOS, Android, and desktop PWAs with offline support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECURITY PAGE -->
+    <div id="security" class="page-section animate-fade-in">
+      <div class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+        <div class="text-center mb-20">
+          <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-teal-500/10 border border-teal-500/20 mb-8 relative">
+            <div class="absolute inset-0 bg-teal-500/20 blur-xl rounded-full"></div>
+            <i data-lucide="shield" class="w-12 h-12 text-teal-400 relative z-10"></i>
+          </div>
+          <h2 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/70">
+            Secure by Design.
+          </h2>
+          <p class="text-slate-400 text-xl font-medium">Yak runs entirely on Google's secure infrastructure, bringing enterprise-grade protection to every conversation.</p>
+        </div>
+        <div class="space-y-6">
+          <div class="p-10 rounded-[2.5rem] bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent border border-emerald-500/20 hover:border-emerald-500/40 transition-colors relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-8 opacity-10"><i data-lucide="lock" class="w-48 h-48"></i></div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="p-3 rounded-xl bg-emerald-500/20"><i data-lucide="lock" class="w-8 h-8 text-emerald-400"></i></div>
+                <h3 class="text-3xl font-bold">Data Protection</h3>
+              </div>
+              <p class="text-slate-300 text-lg leading-relaxed max-w-2xl">
+                Your data is encrypted both in transit and at rest by default. Google's world-class security team constantly monitors for threats, blocking over 99.9% of spam, phishing, and malware from ever reaching your inbox or chat.
+              </p>
+            </div>
+          </div>
+          <div class="p-10 rounded-[2.5rem] bg-gradient-to-br from-teal-500/10 via-transparent to-transparent border border-teal-500/20 hover:border-teal-500/40 transition-colors relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-8 opacity-10"><i data-lucide="server" class="w-48 h-48"></i></div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="p-3 rounded-xl bg-teal-500/20"><i data-lucide="server" class="w-8 h-8 text-teal-400"></i></div>
+                <h3 class="text-3xl font-bold">Enterprise Compliance</h3>
+              </div>
+              <p class="text-slate-300 text-lg leading-relaxed max-w-2xl">
+                Meet stringent regulatory requirements with comprehensive compliance certifications including SOC 2, SOC 3, ISO 27001, and HIPAA. Use Google Vault for eDiscovery and information governance across all your chat data.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICING PAGE -->
+    <div id="pricing" class="page-section animate-fade-in">
+      <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-24">
+        <div class="text-center mb-20">
+          <h2 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/70">
+            Google Workspace Pricing
+          </h2>
+          <p class="text-slate-400 text-xl font-medium">Yak uses your existing Google Account. Upgrade your Workspace for more power.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto items-center">
+          
+          <div class="p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 flex flex-col hover:bg-white/[0.04] transition-colors h-[90%]">
+            <h3 class="text-2xl font-semibold text-slate-300 mb-2">Personal</h3>
+            <div class="text-5xl font-extrabold mb-6">$0<span class="text-xl text-slate-500 font-medium">/mo</span></div>
+            <ul class="space-y-5 mb-8 flex-1">
+              <li class="flex items-start gap-3 text-slate-300 font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-500/70 shrink-0"></i> <span>Basic Google Chat access</span></li>
+              <li class="flex items-start gap-3 text-slate-300 font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-500/70 shrink-0"></i> <span>15GB shared Drive storage</span></li>
+              <li class="flex items-start gap-3 text-slate-300 font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-500/70 shrink-0"></i> <span>100 participant Meet calls</span></li>
+              <li class="flex items-start gap-3 text-slate-300 font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-500/70 shrink-0"></i> <span>Standard security</span></li>
+            </ul>
+            <a href="https://chat.google.com" target="_blank" class="w-full py-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors font-bold text-center block border border-white/10">Use Free Account</a>
+          </div>
+
+          <div class="relative p-10 rounded-[2.5rem] bg-gradient-to-b from-emerald-900/40 to-teal-900/20 border border-emerald-500/30 flex flex-col shadow-[0_0_50px_-12px_rgba(52,211,153,0.25)] h-full z-10">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 px-6 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider shadow-lg">
+              Most Popular
+            </div>
+            <h3 class="text-2xl font-semibold text-emerald-400 mb-2">Workspace Starter</h3>
+            <div class="text-6xl font-extrabold mb-6 text-white">$6<span class="text-xl text-emerald-100/50 font-medium">/user/mo</span></div>
+            <ul class="space-y-5 mb-8 flex-1">
+              <li class="flex items-start gap-3 text-white font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]"></i> <span>Custom business email</span></li>
+              <li class="flex items-start gap-3 text-white font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]"></i> <span>30GB pooled storage per user</span></li>
+              <li class="flex items-start gap-3 text-white font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]"></i> <span>100 participant video meetings</span></li>
+              <li class="flex items-start gap-3 text-white font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]"></i> <span>Security and management controls</span></li>
+              <li class="flex items-start gap-3 text-white font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]"></i> <span>Standard Support</span></li>
+            </ul>
+            <a href="https://workspace.google.com/pricing.html" target="_blank" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:from-emerald-400 hover:to-teal-400 transition-all font-bold text-center block shadow-lg hover:shadow-emerald-500/25">See Workspace Plans</a>
+          </div>
+
+          <div class="p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 flex flex-col hover:bg-white/[0.04] transition-colors h-[90%]">
+            <h3 class="text-2xl font-semibold text-slate-300 mb-2">Business Standard</h3>
+            <div class="text-5xl font-extrabold mb-6">$12<span class="text-xl text-slate-500 font-medium">/user/mo</span></div>
+            <ul class="space-y-5 mb-8 flex-1">
+              <li class="flex items-start gap-3 text-slate-300 font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-500/70 shrink-0"></i> <span>2TB pooled storage per user</span></li>
+              <li class="flex items-start gap-3 text-slate-300 font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-500/70 shrink-0"></i> <span>150 participant meetings + recording</span></li>
+              <li class="flex items-start gap-3 text-slate-300 font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-500/70 shrink-0"></i> <span>Shared Drives for team files</span></li>
+              <li class="flex items-start gap-3 text-slate-300 font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-500/70 shrink-0"></i> <span>Appointment booking pages</span></li>
+              <li class="flex items-start gap-3 text-slate-300 font-medium"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-500/70 shrink-0"></i> <span>Enhanced security</span></li>
+            </ul>
+            <a href="https://workspace.google.com/pricing.html" target="_blank" class="w-full py-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors font-bold text-center block border border-white/10">Compare Plans</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ PAGE -->
+    <div id="faq" class="page-section animate-fade-in">
+      <div class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+        <div class="text-center mb-16">
+          <h2 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/70">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-slate-400 text-xl font-medium">Everything you need to know about getting started.</p>
+        </div>
+        
+        <div class="space-y-4" id="faq-container">
+          <!-- Accordion Items injected via JS below for simplicity, but hardcoding is fine too -->
+          <div class="faq-item border rounded-2xl transition-all duration-300 overflow-hidden bg-white/[0.02] border-white/5 hover:border-white/20">
+            <button class="w-full text-left px-8 py-6 flex items-center justify-between focus:outline-none" onclick="toggleFaq(this)">
+              <span class="text-xl font-semibold">Do I need a new account for Yak?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-emerald-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-8 overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0">
+              <p class="text-slate-400 leading-relaxed font-medium pb-6">No! Yak operates as a streamlined portal to Google Chat. You simply log in with your existing Google or Google Workspace account.</p>
+            </div>
+          </div>
+
+          <div class="faq-item border rounded-2xl transition-all duration-300 overflow-hidden bg-white/[0.02] border-white/5 hover:border-white/20">
+            <button class="w-full text-left px-8 py-6 flex items-center justify-between focus:outline-none" onclick="toggleFaq(this)">
+              <span class="text-xl font-semibold">Is Yak a separate app to download?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-emerald-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-8 overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0">
+              <p class="text-slate-400 leading-relaxed font-medium pb-6">Yak is a web-based experience. However, once you launch it, you can install the Google Chat Progressive Web App (PWA) directly from your browser for a native desktop experience.</p>
+            </div>
+          </div>
+
+          <div class="faq-item border rounded-2xl transition-all duration-300 overflow-hidden bg-white/[0.02] border-white/5 hover:border-white/20">
+            <button class="w-full text-left px-8 py-6 flex items-center justify-between focus:outline-none" onclick="toggleFaq(this)">
+              <span class="text-xl font-semibold">What happens to my data?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-emerald-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-8 overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0">
+              <p class="text-slate-400 leading-relaxed font-medium pb-6">Your data remains entirely within Google's secure ecosystem. Yak does not intercept, store, or process your messages. It leverages Google Chat's infrastructure directly.</p>
+            </div>
+          </div>
+
+          <div class="faq-item border rounded-2xl transition-all duration-300 overflow-hidden bg-white/[0.02] border-white/5 hover:border-white/20">
+            <button class="w-full text-left px-8 py-6 flex items-center justify-between focus:outline-none" onclick="toggleFaq(this)">
+              <span class="text-xl font-semibold">Can I invite people outside my company?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-emerald-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-8 overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0">
+              <p class="text-slate-400 leading-relaxed font-medium pb-6">Yes! As long as external sharing is enabled in your Google Workspace admin settings, you can invite guests and external partners to your Spaces just like standard Google Chat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAUNCH PAGE -->
+    <div id="launch" class="page-section animate-fade-in">
+      <div class="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-24 text-center">
+        <h2 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/70">
+          Launch Yak instantly.
+        </h2>
+        <p class="text-slate-400 text-xl font-medium mb-16 max-w-2xl mx-auto">Access Google Chat directly in your browser or install the PWA for the seamless desktop experience.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <a href="https://chat.google.com/app/home" target="_blank" rel="noopener noreferrer" class="group relative p-10 rounded-[2.5rem] bg-gradient-to-br from-emerald-500/10 to-teal-500/5 border border-emerald-500/30 hover:border-emerald-400/50 transition-all duration-500 flex flex-col items-center gap-6 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-emerald-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="w-20 h-20 rounded-2xl bg-emerald-500/20 flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 shadow-[0_0_30px_-5px_rgba(52,211,153,0.3)]">
+              <i data-lucide="globe" class="w-10 h-10 text-emerald-400"></i>
+            </div>
+            <div>
+              <div class="font-bold text-3xl text-white mb-2">Open in Browser</div>
+              <div class="text-base text-slate-400 font-medium">Works instantly in Chrome, Safari, Edge, or Firefox. No download required.</div>
+            </div>
+            <div class="mt-4 inline-flex items-center gap-2 text-emerald-400 font-bold group-hover:text-emerald-300">
+              Launch Web App <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-2 transition-transform"></i>
+            </div>
+          </a>
+          
+          <a href="https://chat.google.com/app/home" target="_blank" rel="noopener noreferrer" class="group relative p-10 rounded-[2.5rem] bg-white/[0.02] border border-white/10 hover:bg-white/[0.04] hover:border-white/20 transition-all duration-500 flex flex-col items-center gap-6">
+            <div class="w-20 h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+              <i data-lucide="monitor" class="w-10 h-10 text-slate-300 group-hover:text-white transition-colors"></i>
+            </div>
+            <div>
+              <div class="font-bold text-3xl text-white mb-2">Install Desktop App</div>
+              <div class="text-base text-slate-400 font-medium">Open the web app and click the install icon in your URL bar for native feel.</div>
+            </div>
+            <div class="mt-4 inline-flex items-center gap-2 text-slate-300 font-bold group-hover:text-white">
+              View Instructions <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-2 transition-transform"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/5 py-12 px-6 mt-auto bg-black/20 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2 opacity-60 cursor-pointer hover:opacity-100 transition-opacity" onclick="navigate('home')">
+        <i data-lucide="message-square" class="w-6 h-6"></i>
+        <span class="font-extrabold text-lg">Yak</span>
+        <span class="text-sm ml-2 font-medium">© 2026</span>
+      </div>
+      <div class="flex items-center gap-8 text-sm font-medium text-slate-500">
+        <button onclick="navigate('features')" class="hover:text-emerald-400 transition-colors">Features</button>
+        <button onclick="navigate('security')" class="hover:text-emerald-400 transition-colors">Security</button>
+        <button onclick="navigate('pricing')" class="hover:text-emerald-400 transition-colors">Pricing</button>
+        <button onclick="navigate('faq')" class="hover:text-emerald-400 transition-colors">FAQ</button>
+        <button onclick="navigate('launch')" class="hover:text-emerald-400 transition-colors">Launch</button>
+        <a href="#" class="hover:text-white transition-colors">
+          <i data-lucide="github" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Navigation Logic
+    function navigate(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(page => {
+        page.classList.remove('active');
+      });
+      // Show target page
+      document.getElementById(pageId).classList.add('active');
+
+      // Update nav link active states
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.getAttribute('data-target') === pageId) {
+          link.classList.add('active');
+          link.classList.remove('text-slate-400');
+        } else {
+          link.classList.remove('active');
+          link.classList.add('text-slate-400');
+        }
+      });
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Sticky Header Logic
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('main-header');
+      if (window.scrollY > 20) {
+        header.classList.add('bg-[#050505]/80', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-4');
+        header.classList.remove('bg-transparent', 'py-6');
+      } else {
+        header.classList.remove('bg-[#050505]/80', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-4');
+        header.classList.add('bg-transparent', 'py-6');
+      }
+    });
+
+    // FAQ Accordion Logic
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const content = item.querySelector('.faq-content');
+      const icon = item.querySelector('.faq-icon');
+      
+      const isOpen = item.classList.contains('bg-white/[0.05]');
+
+      // Close all other accordions (Optional, can remove to allow multiple open)
+      document.querySelectorAll('.faq-item').forEach(otherItem => {
+        otherItem.classList.remove('bg-white/[0.05]', 'border-emerald-500/30');
+        otherItem.classList.add('bg-white/[0.02]', 'border-white/5');
+        otherItem.querySelector('.faq-content').style.maxHeight = null;
+        otherItem.querySelector('.faq-content').classList.remove('opacity-100');
+        otherItem.querySelector('.faq-content').classList.add('opacity-0', 'max-h-0');
+        otherItem.querySelector('.faq-icon').classList.remove('rotate-180');
+      });
+
+      // Toggle current
+      if (!isOpen) {
+        item.classList.add('bg-white/[0.05]', 'border-emerald-500/30');
+        item.classList.remove('bg-white/[0.02]', 'border-white/5');
+        content.classList.remove('opacity-0', 'max-h-0');
+        content.classList.add('opacity-100');
+        content.style.maxHeight = content.scrollHeight + "px";
+        icon.classList.add('rotate-180');
+      }
+    }
+  </script>
+</body>
+</html>
